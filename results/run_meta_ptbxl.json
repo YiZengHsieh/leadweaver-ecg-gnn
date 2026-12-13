@@ -1,0 +1,11 @@
+{
+ "epochs": 6,
+ "quick": true,
+ "started": "2026-12-13 09:48",
+ "ptbxl": {
+  "train": 3717,
+  "test": 1205,
+  "test_abnormal": 0.546887993812561
+ },
+ "finished": "2026-12-13 09:52"
+}

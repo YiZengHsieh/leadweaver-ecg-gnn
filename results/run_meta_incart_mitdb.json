@@ -1,0 +1,16 @@
+{
+ "epochs": 6,
+ "quick": true,
+ "started": "2026-12-13 08:30",
+ "incart": {
+  "train": 16122,
+  "test": 6707,
+  "train_abnormal": 0.19625356793403625,
+  "test_abnormal": 0.14671239256858826
+ },
+ "mitdb": {
+  "train": 9780,
+  "test": 9386
+ },
+ "finished": "2026-12-13 09:44"
+}
