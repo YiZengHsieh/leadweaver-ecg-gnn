@@ -147,6 +147,11 @@ def table_runtime():
     open(f"{TAB}/runtime.tex", "w").write("\n".join(L))
 
 
+def paper_label(key):
+    """Kernel keys in the result files count from 0 (k0, k3); the paper counts from 1 (k1, k4)."""
+    return f"k{int(key[1:]) + 1}"
+
+
 def table_mismatch():
     mm = load("results/mismatch.json"); sp = load("results/spectrum.json")
     if not mm:
@@ -163,7 +168,7 @@ def table_mismatch():
     if sp:
         L.append("\\midrule kernel & $N$ & band pixels & eig.$\\neq1$ & $\\lambda_{\\min}$\\\\\\midrule")
         for kk, v in sp.items():
-            L.append(f"{kk} & {v['n']} & {v['band']} & {v['nonunit']} & {min(v['ev']):.3f}\\\\")
+            L.append(f"{paper_label(kk)} & {v['n']} & {v['band']} & {v['nonunit']} & {min(v['ev']):.3f}\\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table}"]
     open(f"{TAB}/mismatch.tex", "w").write("\n".join(L))
 
@@ -338,7 +343,7 @@ def fig_spectrum():
         return
     fig, ax = plt.subplots(figsize=(3.4, 2.2))
     for (kk, v), c in zip(sp.items(), [BLUE, ACC]):
-        ax.plot(np.linspace(0, 1, len(v["ev"])), v["ev"], color=c, label=f"{kk}: {v['nonunit']} eig. $\\neq 1$, band {v['band']}")
+        ax.plot(np.linspace(0, 1, len(v["ev"])), v["ev"], color=c, label=f"{paper_label(kk)}: {v['nonunit']} eig. $\\neq 1$, band {v['band']}")
     ax.set_xlabel("normalised index"); ax.set_ylabel("eigenvalue of $P^{-1}A$"); ax.legend(fontsize=6)
     ax.set_title("Spectrum of the preconditioned operator", fontsize=8)
     fig.tight_layout(); fig.savefig(f"{OUT}/spectrum.pdf"); plt.close(fig)
